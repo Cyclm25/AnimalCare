@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alaga — Bayanihan para sa Hayop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper: #FBF6EC;
+    --paper-dim: #F2EBDB;
+    --teal: #1F4E49;
+    --teal-deep: #16332F;
+    --coral: #E76F4D;
+    --coral-deep: #C9522F;
+    --sage: #A9C2A0;
+    --ink: #2A241C;
+    --ink-soft: #6B6052;
+    --stroke: #E2D9C5;
+    --paw: '🐾';
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Outfit', sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    letter-spacing:-0.01em;
+  }
+  a{color:inherit; text-decoration:none;}
+  img{display:block; width:100%; height:100%; object-fit:cover;}
+
+  /* ---------- NAV ---------- */
+  nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:22px 6%;
+    border-bottom:1px solid var(--stroke);
+    position:sticky; top:0; background:rgba(251,246,236,0.92);
+    backdrop-filter:blur(8px);
+    z-index:50;
+  }
+  .logo{
+    display:flex; align-items:center; gap:10px;
+    font-family:'Fraunces', serif; font-weight:700; font-size:22px;
+    color:var(--teal-deep);
+  }
+  .logo-mark{
+    width:34px; height:34px; border-radius:50%;
+    background:var(--coral);
+    display:flex; align-items:center; justify-content:center;
+    font-size:16px; color:white;
+    transform:rotate(-8deg);
+  }
+  .nav-links{display:flex; gap:36px; font-size:15px; font-weight:500; color:var(--teal-deep);}
+  .nav-links a{opacity:0.75; transition:opacity .2s;}
+  .nav-links a:hover{opacity:1;}
+  .nav-cta{
+    background:var(--teal-deep); color:var(--paper);
+    padding:11px 22px; border-radius:100px; font-weight:600; font-size:14px;
+    transition:transform .15s ease, background .2s;
+  }
+  .nav-cta:hover{background:var(--coral); transform:translateY(-1px);}
+  @media(max-width:880px){ .nav-links{display:none;} }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    display:grid; grid-template-columns:1.1fr 0.9fr;
+    gap:60px;
+    padding:80px 6% 60px;
+    align-items:center;
+  }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:13px; font-weight:600; letter-spacing:0.06em; text-transform:uppercase;
+    color:var(--coral-deep);
+    background:#FBE4D8;
+    padding:7px 14px; border-radius:100px;
+    margin-bottom:24px;
+  }
+  .hero h1{
+    font-size:clamp(36px, 4.6vw, 58px);
+    line-height:1.06;
+    color:var(--teal-deep);
+    margin-bottom:22px;
+  }
+  .hero h1 em{
+    font-style:italic; color:var(--coral);
+  }
+  .hero p{
+    font-size:17px; line-height:1.6; color:var(--ink-soft);
+    max-width:480px; margin-bottom:32px;
+  }
+  .hero-actions{display:flex; gap:14px; flex-wrap:wrap;}
+  .btn-primary{
+    background:var(--coral); color:white; padding:15px 28px;
+    border-radius:100px; font-weight:600; font-size:15px;
+    box-shadow:0 8px 20px -8px rgba(231,111,77,0.6);
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn-primary:hover{transform:translateY(-2px); box-shadow:0 12px 24px -8px rgba(231,111,77,0.7);}
+  .btn-secondary{
+    border:1.5px solid var(--teal-deep); color:var(--teal-deep);
+    padding:14px 26px; border-radius:100px; font-weight:600; font-size:15px;
+    transition:background .2s;
+  }
+  .btn-secondary:hover{background:var(--teal-deep); color:var(--paper);}
+
+  .hero-stats{display:flex; gap:30px; margin-top:40px;}
+  .stat-num{font-family:'Fraunces',serif; font-size:28px; font-weight:600; color:var(--teal-deep);}
+  .stat-label{font-size:13px; color:var(--ink-soft);}
+
+  .hero-visual{position:relative;}
+  .hero-card{
+    background:white; border-radius:24px; padding:18px;
+    box-shadow:0 30px 60px -25px rgba(22,51,47,0.35);
+    transform:rotate(2deg);
+  }
+  .hero-card img{border-radius:16px; aspect-ratio:4/3.1;}
+  .hero-card-body{padding:18px 6px 4px;}
+  .hero-card-body h3{font-size:19px; color:var(--teal-deep); margin-bottom:6px;}
+  .stamp{
+    position:absolute; top:-18px; right:-18px;
+    width:88px; height:88px; border-radius:50%;
+    background:var(--teal); color:var(--paper);
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    border:3px dashed var(--paper);
+    transform:rotate(10deg);
+    font-family:'Fraunces',serif;
+    box-shadow:0 10px 24px -8px rgba(22,51,47,0.5);
+  }
+  .stamp .pct{font-size:22px; font-weight:700; line-height:1;}
+  .stamp .word{font-size:9px; letter-spacing:0.05em; text-transform:uppercase; margin-top:2px;}
+
+  /* ---------- progress bar ---------- */
+  .progress-track{
+    width:100%; height:8px; background:var(--paper-dim);
+    border-radius:100px; overflow:hidden; margin:14px 0 10px;
+  }
+  .progress-fill{height:100%; border-radius:100px; background:var(--coral);}
+  .progress-meta{display:flex; justify-content:space-between; font-size:13px; color:var(--ink-soft);}
+  .progress-meta strong{color:var(--teal-deep); font-weight:700;}
+
+  /* ---------- SECTION HEADERS ---------- */
+  .section{padding:70px 6%;}
+  .section-head{display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:40px; flex-wrap:wrap; gap:20px;}
+  .section-head h2{font-size:clamp(26px,3vw,36px); color:var(--teal-deep);}
+  .section-head p{color:var(--ink-soft); font-size:15px; max-width:380px;}
+
+  /* ---------- CASE GRID ---------- */
+  .grid{display:grid; grid-template-columns:repeat(3, 1fr); gap:28px;}
+  @media(max-width:980px){ .grid{grid-template-columns:repeat(2,1fr);} }
+  @media(max-width:680px){ .grid{grid-template-columns:1fr;} .hero{grid-template-columns:1fr;} }
+
+  .case-card{
+    background:white; border-radius:20px; overflow:hidden;
+    border:1px solid var(--stroke);
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .case-card:hover{transform:translateY(-5px); box-shadow:0 24px 40px -20px rgba(42,36,28,0.25);}
+  .case-img{aspect-ratio:4/3; position:relative; overflow:hidden;}
+  .tag{
+    position:absolute; top:14px; left:14px;
+    background:rgba(22,51,47,0.85); color:white;
+    font-size:11px; font-weight:600; letter-spacing:0.03em; text-transform:uppercase;
+    padding:6px 12px; border-radius:100px;
+  }
+  .tag.urgent{background:var(--coral-deep);}
+  .case-body{padding:20px 20px 22px;}
+  .case-loc{font-size:12px; color:var(--ink-soft); margin-bottom:6px; text-transform:uppercase; letter-spacing:0.04em;}
+  .case-body h3{font-size:19px; color:var(--teal-deep); margin-bottom:8px;}
+  .case-body p{font-size:14px; color:var(--ink-soft); line-height:1.5; margin-bottom:6px;}
+  .case-foot{display:flex; gap:10px; margin-top:16px;}
+  .donate-btn{
+    flex:1; text-align:center; background:var(--teal-deep); color:white;
+    padding:11px; border-radius:100px; font-weight:600; font-size:13.5px;
+    transition:background .2s;
+  }
+  .donate-btn:hover{background:var(--coral);}
+  .share-btn{
+    width:42px; height:42px; border-radius:50%; border:1.5px solid var(--stroke);
+    display:flex; align-items:center; justify-content:center; font-size:15px;
+    color:var(--teal-deep); flex-shrink:0;
+  }
+
+  /* ---------- VET VERIFICATION ---------- */
+  .vet-badge{
+    display:flex; align-items:center; gap:10px;
+    background:var(--paper-dim); border:1px solid var(--stroke);
+    border-radius:14px; padding:10px 12px; margin:14px 0 4px;
+  }
+  .vet-badge-icon{
+    width:30px; height:30px; border-radius:50%; flex-shrink:0;
+    background:var(--teal); color:var(--paper);
+    display:flex; align-items:center; justify-content:center; font-size:14px;
+  }
+  .vet-badge-text{flex:1; min-width:0;}
+  .vet-badge-text .vlabel{
+    font-size:10.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em;
+    color:var(--teal-deep); display:flex; align-items:center; gap:5px;
+  }
+  .vet-badge-text .vclinic{font-size:13px; color:var(--ink-soft); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  .vet-badge-link{
+    font-size:12px; font-weight:600; color:var(--coral-deep);
+    border:1px solid var(--coral); padding:6px 10px; border-radius:100px;
+    flex-shrink:0; white-space:nowrap;
+  }
+  .check-dot{
+    width:14px; height:14px; border-radius:50%; background:var(--coral);
+    color:white; font-size:9px; display:inline-flex; align-items:center; justify-content:center;
+    flex-shrink:0;
+  }
+
+  /* hero card mini badge */
+  .hero-vet{
+    display:flex; align-items:center; gap:6px; font-size:12.5px; color:var(--teal-deep);
+    margin-top:10px; font-weight:600;
+  }
+  .hero-vet .check-dot{background:var(--teal);}
+
+  /* ---------- PARTNER CLINICS ---------- */
+  .clinics-strip{
+    display:flex; align-items:center; gap:14px; flex-wrap:wrap;
+    background:white; border:1px solid var(--stroke); border-radius:18px;
+    padding:22px 26px; margin-top:46px;
+  }
+  .clinics-strip .ctext{font-size:13.5px; color:var(--ink-soft); margin-right:auto;}
+  .clinic-pill{
+    display:flex; align-items:center; gap:8px;
+    border:1px solid var(--stroke); border-radius:100px;
+    padding:8px 14px; font-size:13px; font-weight:600; color:var(--teal-deep);
+  }
+  .clinic-pill .dot{width:8px; height:8px; border-radius:50%; background:var(--sage);}
+
+  /* ---------- HOW IT WORKS ---------- */
+  .how{background:var(--teal-deep); color:var(--paper); border-radius:32px; margin:0 6% 0; padding:64px 6%;}
+  .how .section-head h2, .how .section-head p{color:var(--paper);}
+  .how .section-head p{opacity:0.7;}
+  .how-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:30px;}
+  @media(max-width:780px){ .how-grid{grid-template-columns:1fr;} }
+  .how-step{padding:28px; border:1px solid rgba(251,246,236,0.18); border-radius:18px;}
+  .how-num{
+    font-family:'Fraunces',serif; font-size:15px; color:var(--coral);
+    border:1px solid var(--coral); width:34px; height:34px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center; margin-bottom:18px;
+  }
+  .how-step h3{font-size:18px; margin-bottom:8px;}
+  .how-step p{font-size:14px; opacity:0.7; line-height:1.55;}
+
+  /* ---------- CTA / SHARE STORY ---------- */
+  .cta-band{
+    display:flex; align-items:center; justify-content:space-between;
+    background:var(--sage); border-radius:28px; margin:80px 6% 0;
+    padding:50px 50px; flex-wrap:wrap; gap:24px;
+  }
+  .cta-band h2{color:var(--teal-deep); font-size:clamp(24px,3vw,32px); max-width:480px;}
+  .cta-band p{color:var(--teal-deep); opacity:0.75; margin-top:8px; font-size:15px; max-width:440px;}
+
+  /* ---------- FOOTER ---------- */
+  footer{padding:60px 6% 36px; margin-top:70px; border-top:1px solid var(--stroke);}
+  .foot-top{display:flex; justify-content:space-between; flex-wrap:wrap; gap:40px; margin-bottom:40px;}
+  .foot-cols{display:flex; gap:60px; flex-wrap:wrap;}
+  .foot-col h4{font-size:13px; text-transform:uppercase; letter-spacing:0.05em; color:var(--ink-soft); margin-bottom:14px;}
+  .foot-col a{display:block; font-size:14.5px; color:var(--teal-deep); margin-bottom:10px; opacity:0.85;}
+  .foot-bottom{font-size:13px; color:var(--ink-soft); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo"><div class="logo-mark">🐾</div>Alaga</div>
+  <div class="nav-links">
+    <a href="#cases">Mga Kaso</a>
+    <a href="#how">Paano Gumagana</a>
+    <a href="#post">Mag-post ng Hayop</a>
+    <a href="#about">Tungkol</a>
+  </div>
+  <a class="nav-cta" href="#post">Magbigay Ngayon</a>
+</nav>
+
+<section class="hero">
+  <div>
+    <div class="eyebrow">🐾 Bayanihan para sa mga Hayop</div>
+    <h1>May sugat man o sakit, <em>walang nag-iisa</em> sa pag-alaga.</h1>
+    <p>Mag-post ng kwento ng isang aso, pusa, o kahit anong hayop na nangangailangan ng tulong pangmedikal — at hayaang sama-sama tayong magbayanihan para sa gastos.</p>
+    <div class="hero-actions">
+      <a class="btn-primary" href="#post">Mag-post ng Kaso</a>
+      <a class="btn-secondary" href="#cases">Tingnan ang mga Kaso</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-num">₱2.4M+</div><div class="stat-label">naipon mula sa komunidad</div></div>
+      <div><div class="stat-num">318</div><div class="stat-label">hayop na nailigtas</div></div>
+      <div><div class="stat-num">9,700+</div><div class="stat-label">tagasuporta</div></div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-card">
+      <div class="hero-card-body" style="padding-bottom:0;">
+        <h3>Si Mochi, may tumor sa tiyan</h3>
+      </div>
+      <img src="https://images.unsplash.com/photo-1518791841217-8f162f1e1131?w=700&q=80" alt="Cat needing surgery">
+      <div class="hero-card-body">
+        <p style="font-size:14px;color:var(--ink-soft);">Kailangan ng operasyon sa loob ng 2 linggo, Quezon City</p>
+        <div class="hero-vet"><span class="check-dot">✓</span> Verified ng Happy Paws Vet Clinic — view medical record</div>
+        <div class="progress-track"><div class="progress-fill" style="width:68%;"></div></div>
+        <div class="progress-meta"><span><strong>₱34,200</strong> sa ₱50,000</span><span>68%</span></div>
+      </div>
+    </div>
+    <div class="stamp"><div class="pct">68%</div><div class="word">funded</div></div>
+  </div>
+</section>
+
+<section class="section" id="cases">
+  <div class="section-head">
+    <div>
+      <h2>Mga kaso ngayon</h2>
+      <p>Bawat ₱20 ay nagagamit. I-tap ang isang kwento para makita ang buong detalye at makapag-donate.</p>
+    </div>
+    <a class="btn-secondary" href="#">Tingnan Lahat →</a>
+  </div>
+
+  <div class="grid">
+
+    <div class="case-card">
+      <div class="case-img">
+        <span class="tag urgent">Urgent · Cancer</span>
+        <img src="https://images.unsplash.com/photo-1574158622682-e40e69881006?w=600&q=80" alt="Cat with cancer">
+      </div>
+      <div class="case-body">
+        <div class="case-loc">Quezon City, Metro Manila</div>
+        <h3>Si Luna, may lukemya</h3>
+        <p>3 taong gulang na pusang ampon, nadiagnose ng feline leukemia. Kailangan ng chemotherapy sessions sa susunod na 2 buwan.</p>
+        <div class="progress-track"><div class="progress-fill" style="width:42%; background:var(--coral-deep);"></div></div>
+        <div class="progress-meta"><span><strong>₱29,400</strong> sa ₱70,000</span><span>42%</span></div>
+        <div class="vet-badge">
+          <div class="vet-badge-icon">⚕</div>
+          <div class="vet-badge-text">
+            <div class="vlabel"><span class="check-dot">✓</span>Vet-Verified</div>
+            <div class="vclinic">PetCare Animal Hospital, QC</div>
+          </div>
+          <a class="vet-badge-link" href="#">View Record</a>
+        </div>
+        <div class="case-foot">
+          <a class="donate-btn" href="#">Mag-donate</a>
+          <a class="share-btn" href="#">↗</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="case-card">
+      <div class="case-img">
+        <span class="tag">Nabaling buto</span>
+        <img src="https://images.unsplash.com/photo-1517849845537-4d257902861a?w=600&q=80" alt="Dog with broken leg">
+      </div>
+      <div class="case-body">
+        <div class="case-loc">Cebu City</div>
+        <h3>Si Bantay, naaksidente</h3>
+        <p>Nabunggo ng motor, nabali ang likod na binti. Kailangan agad ng surgery at metal plate para makalakad ulit.</p>
+        <div class="progress-track"><div class="progress-fill" style="width:81%;"></div></div>
+        <div class="progress-meta"><span><strong>₱24,300</strong> sa ₱30,000</span><span>81%</span></div>
+        <div class="vet-badge">
+          <div class="vet-badge-icon">⚕</div>
+          <div class="vet-badge-text">
+            <div class="vlabel"><span class="check-dot">✓</span>Vet-Verified</div>
+            <div class="vclinic">Cebu VetCenter Clinic</div>
+          </div>
+          <a class="vet-badge-link" href="#">View Record</a>
+        </div>
+        <div class="case-foot">
+          <a class="donate-btn" href="#">Mag-donate</a>
+          <a class="share-btn" href="#">↗</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="case-card">
+      <div class="case-img">
+        <span class="tag">Newborn Rescue</span>
+        <img src="https://images.unsplash.com/photo-1601758228041-f3b2795255f1?w=600&q=80" alt="Kittens rescued">
+      </div>
+      <div class="case-body">
+        <div class="case-loc">Davao City</div>
+        <h3>5 kuting, naiwan sa kalye</h3>
+        <p>Natagpuan walang ina, 2 linggo pa lang gulang. Kailangan ng gatas, bakuna, at deworming para sa lahat.</p>
+        <div class="progress-track"><div class="progress-fill" style="width:55%; background:var(--sage);"></div></div>
+        <div class="progress-meta"><span><strong>₱8,250</strong> sa ₱15,000</span><span>55%</span></div>
+        <div class="vet-badge" style="background:#FBE4D8; border-color:#F0C4AE;">
+          <div class="vet-badge-icon" style="background:var(--coral-deep);">⏳</div>
+          <div class="vet-badge-text">
+            <div class="vlabel" style="color:var(--coral-deep);">Pending Vet Check-up</div>
+            <div class="vclinic">Scheduled at Davao Animal Wellness</div>
+          </div>
+        </div>
+        <div class="case-foot">
+          <a class="donate-btn" href="#">Mag-donate</a>
+          <a class="share-btn" href="#">↗</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="case-card">
+      <div class="case-img">
+        <span class="tag urgent">Heart Condition</span>
+        <img src="https://images.unsplash.com/photo-1601979031925-424e53b6caaa?w=600&q=80" alt="Dog with heart condition">
+      </div>
+      <div class="case-body">
+        <div class="case-loc">Iloilo City</div>
+        <h3>Si Coco, may sakit sa puso</h3>
+        <p>Senior dog, 9 taong gulang. Kailangan ng pang-araw-araw na gamot at regular checkup para sa heartworm.</p>
+        <div class="progress-track"><div class="progress-fill" style="width:30%; background:var(--coral-deep);"></div></div>
+        <div class="progress-meta"><span><strong>₱6,000</strong> sa ₱20,000</span><span>30%</span></div>
+        <div class="vet-badge">
+          <div class="vet-badge-icon">⚕</div>
+          <div class="vet-badge-text">
+            <div class="vlabel"><span class="check-dot">✓</span>Vet-Verified</div>
+            <div class="vclinic">Iloilo Pet & Wellness Clinic</div>
+          </div>
+          <a class="vet-badge-link" href="#">View Record</a>
+        </div>
+        <div class="case-foot">
+          <a class="donate-btn" href="#">Mag-donate</a>
+          <a class="share-btn" href="#">↗</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="case-card">
+      <div class="case-img">
+        <span class="tag">Skin Condition</span>
+        <img src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?w=600&q=80" alt="Dog with mange">
+      </div>
+      <div class="case-body">
+        <div class="case-loc">Baguio City</div>
+        <h3>Si Bituin, may malubhang galis</h3>
+        <p>Stray dog na may matinding mange sa buong katawan. Kailangan ng ilang linggong gamutan at special shampoo.</p>
+        <div class="progress-track"><div class="progress-fill" style="width:90%;"></div></div>
+        <div class="progress-meta"><span><strong>₱9,000</strong> sa ₱10,000</span><span>90%</span></div>
+        <div class="vet-badge">
+          <div class="vet-badge-icon">⚕</div>
+          <div class="vet-badge-text">
+            <div class="vlabel"><span class="check-dot">✓</span>Vet-Verified</div>
+            <div class="vclinic">Baguio Animal Care Center</div>
+          </div>
+          <a class="vet-badge-link" href="#">View Record</a>
+        </div>
+        <div class="case-foot">
+          <a class="donate-btn" href="#">Mag-donate</a>
+          <a class="share-btn" href="#">↗</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="case-card">
+      <div class="case-img">
+        <span class="tag">Eye Surgery</span>
+        <img src="https://images.unsplash.com/photo-1573865526739-10659fec78a5?w=600&q=80" alt="Cat needing eye surgery">
+      </div>
+      <div class="case-body">
+        <div class="case-loc">Cagayan de Oro</div>
+        <h3>Si Tala, may sugat sa mata</h3>
+        <p>Nasugatan sa away, posibleng mawalan ng paningin sa isang mata kung walang agarang operasyon.</p>
+        <div class="progress-track"><div class="progress-fill" style="width:15%; background:var(--coral-deep);"></div></div>
+        <div class="progress-meta"><span><strong>₱3,750</strong> sa ₱25,000</span><span>15%</span></div>
+        <div class="vet-badge">
+          <div class="vet-badge-icon">⚕</div>
+          <div class="vet-badge-text">
+            <div class="vlabel"><span class="check-dot">✓</span>Vet-Verified</div>
+            <div class="vclinic">CDO Animal Eye Specialists</div>
+          </div>
+          <a class="vet-badge-link" href="#">View Record</a>
+        </div>
+        <div class="case-foot">
+          <a class="donate-btn" href="#">Mag-donate</a>
+          <a class="share-btn" href="#">↗</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="clinics-strip">
+    <span class="ctext">Bawat kasong may <strong style="color:var(--teal-deep);">✓ Vet-Verified</strong> ay may kasamang opisyal na diagnosis o medical record mula sa aming partner clinics:</span>
+    <div class="clinic-pill"><span class="dot"></span>Happy Paws Vet Clinic</div>
+    <div class="clinic-pill"><span class="dot"></span>PetCare Animal Hospital</div>
+    <div class="clinic-pill"><span class="dot"></span>Cebu VetCenter</div>
+    <div class="clinic-pill"><span class="dot"></span>+12 pang clinic</div>
+  </div>
+</section>
+
+<section class="section" id="how">
+  <div class="how">
+    <div class="section-head">
+      <div>
+        <h2>Paano gumagana ang Alaga</h2>
+        <p>Tatlong simpleng hakbang mula sa pag-post hanggang sa paggaling ng hayop.</p>
+      </div>
+    </div>
+    <div class="how-grid">
+      <div class="how-step">
+        <div class="how-num">1</div>
+        <h3>I-post ang kwento</h3>
+        <p>Mag-upload ng larawan, ilagay ang kondisyon ng hayop, at itakda ang halagang kailangan para sa gamutan.</p>
+      </div>
+      <div class="how-step">
+        <div class="how-num">2</div>
+        <h3>Ikalat ang bayanihan</h3>
+        <p>I-share sa mga kaibigan at komunidad. Bawat donasyon, kahit ₱20, ay direktang naipapakita sa progress bar.</p>
+      </div>
+      <div class="how-step">
+        <div class="how-num">3</div>
+        <h3>I-update ang lahat</h3>
+        <p>Mag-post ng update sa kalagayan ng hayop para malaman ng mga nag-donate ang resulta ng kanilang tulong.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="cta-band" id="post">
+  <div>
+    <h2>May kilala kang hayop na nangangailangan ng tulong?</h2>
+    <p>Libreng mag-post. Verified ng aming team bago lumabas sa site para mapanatili ang tiwala ng komunidad.</p>
+  </div>
+  <a class="btn-primary" href="#">Mag-post Ngayon →</a>
+</div>
+
+<footer id="about">
+  <div class="foot-top">
+    <div class="logo"><div class="logo-mark">🐾</div>Alaga</div>
+    <div class="foot-cols">
+      <div class="foot-col">
+        <h4>Platform</h4>
+        <a href="#cases">Mga Kaso</a>
+        <a href="#how">Paano Gumagana</a>
+        <a href="#post">Mag-post</a>
+      </div>
+      <div class="foot-col">
+        <h4>Suporta</h4>
+        <a href="#">Mga Tanong</a>
+        <a href="#">Patakaran sa Verification</a>
+        <a href="#">Makipag-ugnayan</a>
+      </div>
+      <div class="foot-col">
+        <h4>Komunidad</h4>
+        <a href="#">Mga Success Story</a>
+        <a href="#">Vet Partners</a>
+        <a href="#">Volunteer</a>
+      </div>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span>© 2026 Alaga. Ginawa para sa mga hayop ng Pilipinas.</span>
+    <span>Hindi pormal na charity — prototype lamang.</span>
+  </div>
+</footer>
+
+</body>
+</html>
