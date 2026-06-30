@@ -73,6 +73,7 @@
     gap:60px;
     padding:80px 6% 60px;
     align-items:center;
+    background:linear-gradient(180deg, var(--paper) 0%, var(--paper-dim) 100%);
   }
   .eyebrow{
     display:inline-flex; align-items:center; gap:8px;
@@ -99,13 +100,15 @@
   .btn-primary{
     background:var(--coral); color:white; padding:15px 28px;
     border-radius:100px; font-weight:600; font-size:15px;
+    display:inline-flex; align-items:center;
     box-shadow:0 8px 20px -8px rgba(231,111,77,0.6);
     transition:transform .15s ease, box-shadow .15s ease;
   }
   .btn-primary:hover{transform:translateY(-2px); box-shadow:0 12px 24px -8px rgba(231,111,77,0.7);}
   .btn-secondary{
     border:1.5px solid var(--teal-deep); color:var(--teal-deep);
-    padding:14px 26px; border-radius:100px; font-weight:600; font-size:15px;
+    padding:13.5px 26px; border-radius:100px; font-weight:600; font-size:15px;
+    display:inline-flex; align-items:center;
     transition:background .2s;
   }
   .btn-secondary:hover{background:var(--teal-deep); color:var(--paper);}
@@ -147,6 +150,7 @@
 
   /* ---------- SECTION HEADERS ---------- */
   .section{padding:70px 6%;}
+  #cases{background:var(--paper-dim); border-radius:32px; margin:0 6%; padding:60px 5%;}
   .section-head{display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:40px; flex-wrap:wrap; gap:20px;}
   .section-head h2{font-size:clamp(26px,3vw,36px); color:var(--teal-deep);}
   .section-head p{color:var(--ink-soft); font-size:15px; max-width:380px;}
@@ -261,7 +265,7 @@
   .cta-band p{color:var(--teal-deep); opacity:0.75; margin-top:8px; font-size:15px; max-width:440px;}
 
   /* ---------- FOOTER ---------- */
-  footer{padding:60px 6% 36px; margin-top:70px; border-top:1px solid var(--stroke);}
+  footer{padding:60px 6% 36px; margin-top:70px; border-top:1px solid var(--stroke); background:var(--paper-dim);}
   .foot-top{display:flex; justify-content:space-between; flex-wrap:wrap; gap:40px; margin-bottom:40px;}
   .foot-cols{display:flex; gap:60px; flex-wrap:wrap;}
   .foot-col h4{font-size:13px; text-transform:uppercase; letter-spacing:0.05em; color:var(--ink-soft); margin-bottom:14px;}
@@ -556,6 +560,24 @@
     <span>Hindi pormal na charity — prototype lamang.</span>
   </div>
 </footer>
+
+<script>
+  document.querySelectorAll('img').forEach(function(img){
+    img.addEventListener('error', function(){
+      var ph = document.createElement('div');
+      ph.style.width = '100%';
+      ph.style.height = '100%';
+      ph.style.display = 'flex';
+      ph.style.alignItems = 'center';
+      ph.style.justifyContent = 'center';
+      ph.style.background = 'var(--sage)';
+      ph.style.fontSize = '36px';
+      ph.style.borderRadius = img.style.borderRadius || getComputedStyle(img).borderRadius;
+      ph.textContent = '🐾';
+      this.replaceWith(ph);
+    });
+  });
+</script>
 
 </body>
 </html>
